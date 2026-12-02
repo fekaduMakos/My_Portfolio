@@ -157,9 +157,6 @@ export default function ContactPage() {
             <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-6 sm:p-8 text-center">
               <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-400 mb-3" />
               <h3 className="text-lg font-bold text-emerald-400">Message Received!</h3>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Thank you for reaching out. Your message has been saved to the database and forwarded to my inbox. I will get back to you shortly.
-              </p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6 rounded-xl border border-border bg-card p-4 sm:p-8">

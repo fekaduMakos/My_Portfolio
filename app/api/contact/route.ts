@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@supabase/supabase-js";
+import { revalidatePath } from "next/cache";
+import { saveMessage } from "@/lib/supabase/messages";
 
 export async function POST(request: Request) {
   try {
@@ -12,34 +13,21 @@ export async function POST(request: Request) {
       );
     }
 
-    // Connect using service role or anon key to insert message into Supabase
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    const { saved, storage } = await saveMessage({
+      name,
+      email,
+      subject,
+      message,
+    });
 
-    if (!supabaseUrl || !supabaseKey) {
-      // If Supabase credentials are not yet configured, log for local development
-      console.warn("Supabase credentials missing. Mocking message receipt:", { name, email, subject, message });
-      return NextResponse.json({ success: true, mocked: true });
-    }
+    revalidatePath("/admin");
+    revalidatePath("/admin/inbox");
 
-    const supabase = createClient(supabaseUrl, supabaseKey);
-
-    const { error } = await supabase.from("messages").insert([
-      {
-        name,
-        email,
-        subject: subject || null,
-        message,
-        is_read: false,
-      },
-    ]);
-
-    if (error) {
-      console.error("Supabase insert error:", error);
-      return NextResponse.json({ error: error.message }, { status: 500 });
-    }
-
-    return NextResponse.json({ success: true });
+    return NextResponse.json({
+      success: true,
+      storage,
+      id: saved.id,
+    });
   } catch (err: any) {
     console.error("API contact error:", err);
     return NextResponse.json(

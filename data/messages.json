@@ -1,0 +1,20 @@
+[
+  {
+    "id": "msg-1796220604188",
+    "name": "Fekadu Markos",
+    "email": "fekemark6@gmail.com",
+    "subject": "Warning!",
+    "message": "good",
+    "is_read": false,
+    "created_at": "2026-12-02T14:10:04.188Z"
+  },
+  {
+    "id": "msg-1796220485723",
+    "name": "Fekadu Markos",
+    "email": "fekemark6@gmail.com",
+    "subject": "Warning!",
+    "message": "Why Telle me you",
+    "is_read": false,
+    "created_at": "2026-12-02T14:08:05.723Z"
+  }
+]
